@@ -22,11 +22,25 @@ Slack 채널에 올라온 이미지를 모두 다운로드하고 각 이미지�
 >
 > scope를 나중에 바꾸려면 앱 설정의 **OAuth & Permissions → Scopes**에서 수정하고 앱을 재설치하세요.
 
-## 2. 실행
+## 2. 환경 세팅 (최초 1회)
 
 ```bash
+# 가상환경 생성 + 활성화
+python3 -m venv .venv
+source .venv/bin/activate    # Windows: .venv\Scripts\activate
+
 pip install -r requirements.txt
 cp .env.example .env    # .env 를 열어 SLACK_TOKEN=xoxb-... 입력
+```
+
+패키지는 `.venv/` 안에만 설치됩니다 (`.gitignore`에 포함).
+
+토큰은 스크립트와 같은 폴더의 `.env`에서 읽습니다 (`.gitignore`에 포함되어 커밋되지 않음). 셸에서 `export SLACK_TOKEN=...` 하거나 `--token`으로 넘기면 그 값이 우선합니다.
+
+## 3. 실행
+
+```bash
+source .venv/bin/activate    # 새 터미널을 열 때마다. 끝나면 deactivate
 
 # 채널 전체
 python slack_image_collector.py --channel C0123456789
@@ -38,8 +52,6 @@ python slack_image_collector.py --channel general --since 2026-01-01 --until 202
 python slack_image_collector.py --channel general --dry-run
 ```
 
-토큰은 스크립트와 같은 폴더의 `.env`에서 읽습니다 (`.gitignore`에 포함되어 커밋되지 않음). 셸에서 `export SLACK_TOKEN=...` 하거나 `--token`으로 넘기면 그 값이 우선합니다.
-
 | 옵션 | 설명 |
 |---|---|
 | `--channel` | 채널 ID(`C...`) 또는 이름 |
@@ -50,7 +62,7 @@ python slack_image_collector.py --channel general --dry-run
 | `--dry-run` | 메타데이터만 기록 |
 | `--out` | 출력 폴더 (기본 `slack_export`) |
 
-## 3. 출력 구조
+## 4. 출력 구조
 
 ```
 slack_export/<channel>/
