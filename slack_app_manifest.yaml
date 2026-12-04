@@ -1,0 +1,19 @@
+display_information:
+  name: Image Collector
+features:
+  bot_user:
+    display_name: Image Collector
+    always_online: false
+oauth_config:
+  scopes:
+    bot:
+      - channels:history
+      - groups:history
+      - channels:read
+      - groups:read
+      - files:read
+      - users:read
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
