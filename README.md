@@ -20,6 +20,8 @@ Slack 채널에 올라온 이미지를 모두 다운로드하고 각 이미지�
 3. **Install App** → **Install to Workspace** → **OAuth & Permissions**에서 `xoxb-...` Bot User OAuth Token 복사
 4. 대상 채널에서 `/invite @Image Collector` (Bot Token은 채널 멤버여야 읽을 수 있음)
 
+> 앱 생성 직후 **"Image Collector is ready!"** 창이 뜨면서 토큰이 바로 표시되는 경우, **Your app credentials**의 토큰(`xoxb-...` 또는 `xoxp-...`)을 복사하면 3번은 끝입니다. 같은 창의 *Install Slack CLI → `slack login` → `slack create` → `slack run`* 안내는 Bolt 앱 개발용이므로 이 스크립트에는 필요 없습니다. 함께 표시되는 App token(`xapp-...`)도 쓰지 않습니다.
+>
 > Bot 초대가 번거로우면 2번에서 [slack_app_manifest_user.yaml](slack_app_manifest_user.yaml)을 대신 붙여넣고, 설치 후 `xoxp-...` User OAuth Token을 쓰면 됩니다. 이 경우 4번 없이 본인이 속한 채널을 바로 읽을 수 있습니다. 대신 토큰이 본인이 볼 수 있는 **모든** 채널을 읽을 수 있으므로 유출에 더 주의하세요.
 >
 > scope를 나중에 바꾸려면 앱 설정의 **OAuth & Permissions → Scopes**에서 수정하고 앱을 재설치하세요.
